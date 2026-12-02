@@ -48,9 +48,6 @@ const Embed = () => {
         <div className='space-y-5'>
             <div className='flex flex-wrap items-end justify-between gap-3 border-b border-white/8 pb-4'>
                 <div>
-                    <div className='mb-1 font-mono text-[10px] uppercase tracking-[.15em] text-sky-400'>
-                        Workspace / Encode
-                    </div>
                     <h1 className='text-xl font-semibold tracking-tight text-zinc-100'>
                         Embed message
                     </h1>
