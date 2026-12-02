@@ -1,0 +1,214 @@
+:root {
+    color-scheme: dark;
+    --ps-ink: #000814;
+    --ps-prussian: #001d3d;
+    --ps-navy: #003566;
+    --ps-yellow: #ffc300;
+    --ps-gold: #ffd60a;
+
+    --ps-bg: var(--ps-ink);
+    --ps-header: rgba(0, 8, 20, 0.96);
+    --ps-panel: var(--ps-prussian);
+    --ps-inset: #00152d;
+    --ps-panel-hover: #00294f;
+    --ps-border: rgba(255, 214, 10, 0.19);
+    --ps-border-soft: rgba(255, 214, 10, 0.11);
+    --ps-text: #f3f6fb;
+    --ps-muted: #b8c7d9;
+    --ps-subtle: #8298b2;
+    --ps-accent: var(--ps-yellow);
+    --ps-accent-strong: var(--ps-gold);
+    --ps-accent-contrast: var(--ps-ink);
+    --ps-warm: var(--ps-gold);
+    --ps-danger: #ff735f;
+}
+
+:root[data-theme='light'] {
+    color-scheme: light;
+    --ps-bg: #f4f7fb;
+    --ps-header: rgba(244, 247, 251, 0.96);
+    --ps-panel: #ffffff;
+    --ps-inset: #e8eef6;
+    --ps-panel-hover: #dce8f5;
+    --ps-border: rgba(0, 29, 61, 0.18);
+    --ps-border-soft: rgba(0, 29, 61, 0.1);
+    --ps-text: var(--ps-ink);
+    --ps-muted: #284765;
+    --ps-subtle: #607993;
+    --ps-accent: var(--ps-navy);
+    --ps-accent-strong: #9a7400;
+    --ps-accent-contrast: #ffffff;
+    --ps-warm: #946f00;
+    --ps-danger: #c6382a;
+}
+
+html,
+body {
+    background: var(--ps-bg);
+    color: var(--ps-text);
+}
+body {
+    transition:
+        background-color 0.18s ease,
+        color 0.18s ease;
+}
+.app-shell {
+    background: var(--ps-bg) !important;
+    color: var(--ps-text) !important;
+}
+header.sticky {
+    background: var(--ps-header) !important;
+    border-color: var(--ps-border) !important;
+}
+footer {
+    border-color: var(--ps-border) !important;
+}
+
+.bg-\[\#090b0f\] {
+    background-color: var(--ps-bg) !important;
+}
+.bg-\[\#0c0f14\] {
+    background-color: var(--ps-header) !important;
+}
+.bg-\[\#11151b\],
+.bg-\[\#0e1218\],
+.bg-\[\#171b22\],
+.bg-\[\#171c24\] {
+    background-color: var(--ps-panel) !important;
+}
+.bg-\[\#0b0e13\] {
+    background-color: var(--ps-inset) !important;
+}
+.bg-\[\#141a22\] {
+    background-color: var(--ps-panel-hover) !important;
+}
+
+.border-white\/\[0\.09\],
+.border-white\/\[0\.08\],
+.border-white\/\[0\.07\],
+.border-white\/\[0\.06\],
+.border-white\/\[0\.12\],
+.border-white\/\[0\.13\],
+.border-white\/\[0\.16\],
+.border-white\/10,
+.border-white\/25 {
+    border-color: var(--ps-border) !important;
+}
+
+.text-zinc-100,
+.text-zinc-200,
+.text-zinc-300 {
+    color: var(--ps-text) !important;
+}
+.text-zinc-400 {
+    color: var(--ps-muted) !important;
+}
+.text-zinc-500,
+.text-zinc-600 {
+    color: var(--ps-subtle) !important;
+}
+.text-zinc-700 {
+    color: var(--ps-muted) !important;
+}
+.text-zinc-800 {
+    color: var(--ps-text) !important;
+}
+
+.bg-white\/\[0\.03\],
+.bg-white\/\[0\.04\],
+.bg-white\/\[0\.06\] {
+    background-color: rgba(255, 255, 255, 0.045) !important;
+}
+.hover\:bg-white\/\[0\.06\]:hover,
+.hover\:bg-white\/\[0\.07\]:hover,
+.hover\:bg-white\/10:hover {
+    background-color: rgba(255, 255, 255, 0.1) !important;
+}
+.hover\:text-zinc-100:hover,
+.hover\:text-zinc-200:hover {
+    color: var(--ps-text) !important;
+}
+
+input,
+textarea {
+    color: var(--ps-text);
+}
+input::placeholder,
+textarea::placeholder {
+    color: var(--ps-subtle);
+}
+
+.text-sky-300,
+.text-sky-400,
+.group:hover .group-hover\:text-sky-300 {
+    color: var(--ps-accent) !important;
+}
+.border-sky-400,
+.hover\:border-sky-400\/40:hover,
+.hover\:border-sky-400\/60:hover {
+    border-color: var(--ps-accent) !important;
+}
+.border-sky-400\/30,
+.border-sky-400\/20 {
+    border-color: color-mix(
+        in srgb,
+        var(--ps-accent) 32%,
+        transparent
+    ) !important;
+}
+.bg-sky-400 {
+    background-color: var(--ps-accent) !important;
+    color: var(--ps-accent-contrast) !important;
+}
+.bg-sky-400\/10 {
+    background-color: color-mix(
+        in srgb,
+        var(--ps-accent) 13%,
+        transparent
+    ) !important;
+}
+.selection\:bg-sky-400\/25::selection {
+    background-color: color-mix(in srgb, var(--ps-accent) 25%, transparent);
+}
+.focus-visible\:ring-sky-400:focus-visible {
+    --tw-ring-color: var(--ps-accent) !important;
+}
+
+.text-rose-400,
+.text-red-400 {
+    color: var(--ps-danger) !important;
+}
+.bg-rose-400,
+.bg-red-400 {
+    background-color: var(--ps-danger) !important;
+}
+.text-amber-400 {
+    color: var(--ps-warm) !important;
+}
+.bg-amber-400 {
+    background-color: var(--ps-warm) !important;
+}
+
+:root[data-theme='light'] body,
+:root[data-theme='light'] .app-shell {
+    background: var(--ps-bg) !important;
+    color: var(--ps-text) !important;
+}
+:root[data-theme='light'] .bg-white\/\[0\.03\],
+:root[data-theme='light'] .bg-white\/\[0\.04\],
+:root[data-theme='light'] .bg-white\/\[0\.06\] {
+    background-color: rgba(0, 29, 61, 0.045) !important;
+}
+:root[data-theme='light'] .hover\:bg-white\/\[0\.06\]:hover,
+:root[data-theme='light'] .hover\:bg-white\/\[0\.07\]:hover,
+:root[data-theme='light'] .hover\:bg-white\/10:hover {
+    background-color: rgba(0, 29, 61, 0.09) !important;
+}
+:root[data-theme='light'] input,
+:root[data-theme='light'] textarea {
+    color: var(--ps-text);
+}
+:root[data-theme='light'] input::placeholder,
+:root[data-theme='light'] textarea::placeholder {
+    color: #71849a;
+}

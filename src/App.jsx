@@ -1,219 +1,120 @@
 import React from 'react'
-import toast, { Toaster } from 'react-hot-toast'
-
-import watermark from './utils/watermark.js'
-import aes256gcm from './utils/seal.js'
-
+import { Toaster } from 'react-hot-toast'
+import { NavLink, Outlet } from 'react-router-dom'
 import useInput from './hooks/useInput.js'
-import useObjectUrl from './hooks/useObjectUrl.js'
+import Icon from './components/Icon.jsx'
+import './styles/theme.css'
 
-import FilePicker from './components/FilePicker.jsx'
-import Preview from './components/Preview.jsx'
-import Section from './components/Section.jsx'
-
-import { ui } from './utils/utils.js'
-
-const { embed, extract } = watermark()
-const { seal, open } = aes256gcm()
+const navClass = ({ isActive }) =>
+    `group inline-flex items-center gap-2 border-b-2 px-3 py-3 text-[13px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 ${
+        isActive
+            ? 'border-sky-400 text-zinc-100'
+            : 'border-transparent text-zinc-500 hover:text-zinc-200'
+    }`
 
 const App = () => {
-    const [password, onPasswordChange] = useInput('')
-    const [message, onMessageChange] = useInput('')
-    const [sourceFile, setSourceFile] = React.useState(null)
-    const [outputBlob, setOutputBlob] = React.useState(null)
-    const [extractBlob, setExtractBlob] = React.useState(null)
-    const [result, setResult] = React.useState(null)
-    const [busy, setBusy] = React.useState(false)
-
-    const sourceUrl = useObjectUrl(sourceFile)
-    const outputUrl = useObjectUrl(outputBlob)
-    const extractUrl = useObjectUrl(extractBlob)
-
-    const timed = async (label, fn) => {
-        setBusy(true)
-        setResult(null)
-        const toastId = toast.loading(label + '...')
-        const start = performance.now()
+    const [theme, setTheme] = React.useState(() => {
         try {
-            await fn()
-            toast.success(
-                `${label} finished (${Math.round(performance.now() - start)} ms)`,
-                { id: toastId },
-            )
-        } catch (err) {
-            toast.error(err.message, { id: toastId })
-        } finally {
-            setBusy(false)
+            return localStorage.getItem('pixelseal-theme') || 'dark'
+        } catch {
+            return 'dark'
         }
-    }
+    })
+    React.useEffect(() => {
+        document.documentElement.dataset.theme = theme
+        try {
+            localStorage.setItem('pixelseal-theme', theme)
+        } catch {
+            console.error('Theme Error')
+        }
+    }, [theme])
 
-    const handleEmbed = (e) => {
-        e?.preventDefault()
-        timed('Embedding', async () => {
-            if (!sourceFile) throw new Error('Pick an image first')
-            if (!password) throw new Error('Password is empty')
-
-            const sealed = await seal(password, message)
-            const blob = await embed(sourceFile, sealed)
-            setOutputBlob(blob)
-            setExtractBlob(blob)
-        })
-    }
-
-    const handleExtract = () => {
-        timed('Extracting', async () => {
-            if (!extractBlob) throw new Error('Nothing to extract from')
-            if (!password) throw new Error('Password is empty')
-
-            const bytes = await extract(extractBlob)
-            const text = bytes ? await open(password, bytes) : null
-            setResult(text || false)
-        })
-    }
-
-    const download = () => {
-        const a = document.createElement('a')
-        a.href = outputUrl
-        a.download = 'watermarked.png'
-        a.click()
-    }
+    const [password, onPasswordChange] = useInput('')
+    const [handoffBlob, setHandoffBlob] = React.useState(null)
 
     return (
-        <div className='min-h-screen bg-zinc-50 px-4 py-10 text-zinc-900'>
-            <Toaster position='bottom-right' />
-            <div className='mx-auto max-w-2xl space-y-5'>
-                <header className='pb-2'>
-                    <h1 className='text-xl font-semibold tracking-tight'>
-                        Watermark Embedder
-                    </h1>
-                    <p className='mt-1 text-sm text-zinc-500'>
-                        Hide an encrypted message inside an image.
-                    </p>
-                </header>
-
-                <div className={`${ui.card} p-5`}>
-                    <label htmlFor='password' className={ui.label}>
-                        Password
-                    </label>
-                    <input
-                        id='password'
-                        type='password'
-                        autoComplete='off'
-                        className={ui.input}
-                        value={password}
-                        onChange={onPasswordChange}
-                        placeholder='Used to encrypt and decrypt the message'
-                    />
-                </div>
-
-                <Section styles={ui.card} step='01' title='Embed'>
-                    <FilePicker
-                        file={sourceFile}
-                        onFile={setSourceFile}
-                        hint='PNG, JPEG, WebP'
-                    />
-
-                    <form
-                        onSubmit={handleEmbed}
-                        className='flex items-end gap-3'
+        <div className='app-shell min-h-screen bg-[#090b0f] text-zinc-200 selection:bg-sky-400/25 selection:text-white'>
+            <Toaster
+                position='bottom-right'
+                toastOptions={{
+                    className:
+                        '!rounded-md !border !border-zinc-700 !bg-[#171b22] !text-zinc-100 !text-xs !shadow-xl',
+                    success: {
+                        iconTheme: { primary: '#38bdf8', secondary: '#090b0f' },
+                    },
+                }}
+            />
+            <header className='sticky top-0 z-30 border-b border-white/[0.07] bg-[#0c0f14]/95 backdrop-blur'>
+                <div className='mx-auto flex h-14 max-w-6xl items-center justify-between px-4 sm:px-6'>
+                    <NavLink
+                        to='/'
+                        className='flex items-center gap-3 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400'
                     >
-                        <div className='flex-1'>
-                            <label htmlFor='message' className={ui.label}>
-                                Message
-                            </label>
-                            <input
-                                id='message'
-                                className={ui.input}
-                                value={message}
-                                onChange={onMessageChange}
-                                placeholder='Text to hide in the image'
-                            />
-                        </div>
+                        <span className='flex h-7 w-7 items-center justify-center border border-sky-400/30 bg-sky-400/10 text-sky-300'>
+                            <Icon name='lock' className='h-4 w-4' />
+                        </span>
+                        <span className='text-[13px] font-semibold tracking-tight text-zinc-100'>
+                            PIXEL<span className='text-sky-400'>SEAL</span>
+                        </span>
+                        <span className='hidden border-l border-zinc-700 pl-3 font-mono text-[10px] uppercase tracking-[.16em] text-zinc-600 sm:inline'>
+                            Image steganography
+                        </span>
+                    </NavLink>
+                    <div className='flex items-center gap-2'>
                         <button
-                            type='submit'
-                            className={ui.primary}
-                            disabled={busy}
+                            type='button'
+                            onClick={() =>
+                                setTheme((current) =>
+                                    current === 'dark' ? 'light' : 'dark',
+                                )
+                            }
+                            aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
+                            title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
+                            className='flex h-8 w-8 items-center justify-center text-zinc-400 transition-colors hover:bg-white/6 hover:text-zinc-100 cursor-pointer'
                         >
-                            Embed
-                        </button>
-                    </form>
-
-                    {(sourceUrl || outputUrl) && (
-                        <div className='grid grid-cols-2 gap-4'>
-                            {sourceUrl && (
-                                <Preview src={sourceUrl} label='Original' />
-                            )}
-                            {outputUrl && (
-                                <Preview src={outputUrl} label='Watermarked' />
-                            )}
-                        </div>
-                    )}
-
-                    {outputUrl && (
-                        <button className={ui.secondary} onClick={download}>
-                            Download PNG
-                        </button>
-                    )}
-                </Section>
-
-                <Section
-                    styles={ui.card}
-                    step='02'
-                    title='Extract'
-                    description='Uses the watermarked image above, or pick a different file.'
-                >
-                    <FilePicker
-                        file={extractBlob instanceof File ? extractBlob : null}
-                        onFile={setExtractBlob}
-                        hint='Optional, replaces the watermarked image'
-                    />
-
-                    {extractUrl && (
-                        <div>
-                            <Preview
-                                src={extractUrl}
-                                label='Extraction source'
+                            <Icon
+                                name={theme === 'dark' ? 'sun' : 'moon'}
+                                className='h-4 w-4'
                             />
-                            <p className='mt-1.5 font-mono text-xs text-zinc-500'>
-                                {extractBlob.type || 'unknown type'} ·{' '}
-                                {(extractBlob.size / 1024).toFixed(1)} KB
-                            </p>
-                        </div>
-                    )}
-
-                    <button
-                        className={ui.primary}
-                        onClick={handleExtract}
-                        disabled={busy || !extractBlob}
-                    >
-                        Extract
-                    </button>
-
-                    {result !== null && (
-                        <div
-                            role='status'
-                            className={`rounded-md border px-3 py-2.5 text-sm ${
-                                result === false
-                                    ? 'border-amber-300 bg-amber-50 text-amber-900'
-                                    : 'border-zinc-200 bg-zinc-50 text-zinc-900'
-                            }`}
+                        </button>
+                        <nav
+                            aria-label='Main navigation'
+                            className='flex h-full items-center gap-1'
                         >
-                            {result === false ? (
-                                'Nothing found (no watermark, wrong password, or corrupted).'
-                            ) : (
-                                <>
-                                    <div className='mb-1 text-xs font-medium uppercase tracking-wide text-zinc-500'>
-                                        Extracted message
-                                    </div>
-                                    <code className='break-all font-mono'>
-                                        {result}
-                                    </code>
-                                </>
-                            )}
-                        </div>
-                    )}
-                </Section>
-            </div>
+                            <NavLink to='/embed' className={navClass}>
+                                <Icon name='embed' className='h-3.5 w-3.5' />
+                                Embed
+                            </NavLink>
+                            <NavLink to='/extract' className={navClass}>
+                                <Icon name='search' className='h-3.5 w-3.5' />
+                                Extract
+                            </NavLink>
+                        </nav>
+                    </div>
+                </div>
+            </header>
+
+            <main className='mx-auto w-full max-w-6xl px-4 pb-16 pt-7 sm:px-6 sm:pt-9'>
+                <Outlet
+                    context={{
+                        password,
+                        onPasswordChange,
+                        handoffBlob,
+                        setHandoffBlob,
+                    }}
+                />
+            </main>
+
+            <footer className='border-t border-white/6'>
+                <div className='mx-auto flex max-w-6xl flex-col gap-2 px-4 py-4 text-[11px] text-zinc-600 sm:flex-row sm:items-center sm:justify-between sm:px-6'>
+                    <span className='font-mono tracking-wide'>
+                        PIXELSEAL / CLIENT RUNTIME
+                    </span>
+                    <span className='inline-flex items-center gap-2'>
+                        Processing stays in your browser · No files uploaded
+                    </span>
+                </div>
+            </footer>
         </div>
     )
 }
