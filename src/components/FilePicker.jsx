@@ -52,7 +52,7 @@ const FilePicker = ({ file, onFile, onClear, hint }) => {
                         setDragging(false)
                 }}
                 onDrop={onDrop}
-                className={`group flex min-h-[88px] cursor-pointer items-center gap-3 border border-dashed p-3 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 ${dragging ? 'border-sky-400 bg-sky-400/[0.07]' : 'border-white/[0.16] bg-[#0b0e13] hover:border-sky-400/60 hover:bg-white/[0.02]'}`}
+                className={`group flex min-h-22 cursor-pointer items-center gap-3 border border-dashed p-3 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 ${dragging ? 'border-sky-400 bg-sky-400/[0.07]' : 'border-white/16 bg-[#0b0e13] hover:border-sky-400/60 hover:bg-white/2'}`}
             >
                 {file && thumbUrl ? (
                     <img
@@ -61,7 +61,7 @@ const FilePicker = ({ file, onFile, onClear, hint }) => {
                         className='h-14 w-14 shrink-0 border border-white/10 object-cover'
                     />
                 ) : (
-                    <span className='flex h-14 w-14 shrink-0 items-center justify-center border border-white/[0.08] bg-white/[0.03] text-zinc-500 group-hover:text-sky-300'>
+                    <span className='flex h-14 w-14 shrink-0 items-center justify-center border border-white/8 bg-white/3 text-zinc-500 group-hover:text-sky-300'>
                         <Icon name='image' className='h-5 w-5' />
                     </span>
                 )}
