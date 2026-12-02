@@ -11,7 +11,7 @@ const checker = {
 const Preview = ({ src, label, meta }) => {
     const [dims, setDims] = React.useState(null)
     return (
-        <figure className='min-w-0 overflow-hidden border border-white/[0.09] bg-[#0b0e13]'>
+        <figure className='min-w-0 overflow-hidden border border-white/9 bg-[#0b0e13]'>
             <a
                 href={src}
                 target='_blank'
