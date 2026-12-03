@@ -1,13 +1,13 @@
-# AES-256-GCM × DCT Image Watermarking
+# AES-128-GCM × DCT Image Watermarking
 
 A browser-based React application for hiding encrypted text messages inside PNG, JPEG, or WebP images using discrete cosine transform (DCT) coefficient modulation.
 
-The application uses AES-256-GCM through the Web Crypto API to encrypt messages before embedding them.
+The application uses AES-128-GCM through the Web Crypto API to encrypt messages before embedding them.
 
 ## Features
 
 - Hide encrypted text inside images
-- Encrypt messages with AES-256-GCM
+- Encrypt messages with AES-128-GCM
 - Recover encrypted messages from watermarked images
 - Download the generated watermarked image as PNG
 - Preview the original, watermarked, and extraction images
@@ -18,7 +18,7 @@ The application uses AES-256-GCM through the Web Crypto API to encrypt messages 
 ## How It Works
 
 1. The user provides a password and text message.
-2. The message is encrypted using AES-256-GCM and the Web Crypto API.
+2. The message is encrypted using AES-128-GCM and the Web Crypto API.
 3. The encrypted bytes are embedded into selected DCT coefficients.
 4. The image is exported as a PNG.
 5. The encrypted payload can later be extracted from the image.
