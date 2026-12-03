@@ -1,7 +1,7 @@
 import React from 'react'
 import { Link, useOutletContext } from 'react-router-dom'
 import watermark from '../utils/watermark.js'
-import aes256gcm from '../utils/seal.js'
+import aes128gcm from '../utils/seal.js'
 import useInput from '../hooks/useInput.js'
 import useObjectUrl from '../hooks/useObjectUrl.js'
 import useTimed from '../hooks/useTimed.js'
@@ -13,7 +13,7 @@ import Icon from '../components/Icon.jsx'
 import { ui } from '../utils/utils.js'
 
 const { embed } = watermark()
-const { seal } = aes256gcm()
+const { seal } = aes128gcm()
 
 const Embed = () => {
     const { password, onPasswordChange, setHandoffBlob } = useOutletContext()
