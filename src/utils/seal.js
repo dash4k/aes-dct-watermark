@@ -20,7 +20,7 @@ const deriveKey = async (password, salt) => {
     )
 }
 
-const aes128gcm = () => {
+const aes256gcm = () => {
     const seal = async (password, text) => {
         const salt = crypto.getRandomValues(new Uint8Array(SALT_LEN))
         const iv = crypto.getRandomValues(new Uint8Array(IV_LEN))
@@ -67,4 +67,4 @@ const aes128gcm = () => {
     }
 }
 
-export default aes128gcm
+export default aes256gcm

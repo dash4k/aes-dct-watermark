@@ -2,7 +2,7 @@ import React from 'react'
 import toast from 'react-hot-toast'
 import { useOutletContext } from 'react-router-dom'
 import watermark from '../utils/watermark.js'
-import aes128gcm from '../utils/seal.js'
+import aes256gcm from '../utils/seal.js'
 import useObjectUrl from '../hooks/useObjectUrl.js'
 import useTimed from '../hooks/useTimed.js'
 import FilePicker from '../components/FilePicker.jsx'
@@ -13,7 +13,7 @@ import Icon from '../components/Icon.jsx'
 import { ui } from '../utils/utils.js'
 
 const { extract } = watermark()
-const { open } = aes128gcm()
+const { open } = aes256gcm()
 
 const Extract = () => {
     const { password, onPasswordChange, handoffBlob } = useOutletContext()
@@ -134,7 +134,7 @@ const Extract = () => {
                         <>
                             <div className='flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.07] px-4 py-3'>
                                 <div className='inline-flex items-center gap-2 text-[12px] font-semibold text-emerald-400'>
-                                    <Icon name='shield' className='h-4 w-4' />{' '}
+                                    <Icon name='check' className='h-3.5 w-3.5' />{' '}
                                     Message decrypted
                                 </div>
                                 <button onClick={copy} className={ui.subtle}>
